@@ -1,1 +1,127 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI ClipMaster</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d18;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#111827;border-bottom:1px solid #263247}
+.logo{font-size:23px;font-weight:bold;color:#8b9cff}
+.logo span{color:white}
+main{max-width:650px;margin:auto;padding:22px 16px}
+h1{font-size:28px;margin-bottom:8px}
+p{color:#9ba9bd;line-height:1.5}
+.panel{background:#141e30;border:1px solid #293850;border-radius:16px;padding:20px;margin-top:22px}
+.upload{border:2px dashed #6578bd;border-radius:14px;padding:30px 12px;text-align:center;background:#192641}
+.upload input{width:100%;margin-top:18px;color:white}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:#7065f5;color:white;font-size:16px;font-weight:bold;margin-top:18px}
+select{width:100%;padding:13px;background:#0e1727;color:white;border:1px solid #394963;border-radius:9px;margin-top:9px}
+video{width:100%;margin-top:15px;border-radius:12px}
+.stat{display:flex;gap:10px;margin-top:15px}
+.stat div{flex:1;background:#1d2b43;padding:15px;border-radius:10px;text-align:center}
+.small{font-size:12px;color:#9ba9bd}
+#status{color:#a9a2ff;margin-top:15px}
+footer{text-align:center;color:#718096;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ AI <span>ClipMaster</span></div>
+<p>Automatic AI Video Clipping Studio</p>
+</header>
+
+<main>
+<h1>Create Viral Shorts with AI</h1>
+<p>Upload your long video. Our AI clipping studio is designed to find the best moments and create short videos.</p>
+
+<div class="stat">
+<div><b>AI</b><br><span class="small">Smart Clips</span></div>
+<div><b>9:16</b><br><span class="small">Vertical Video</span></div>
+<div><b>HD</b><br><span class="small">Video Output</span></div>
+</div>
+
+<div class="panel">
+<h3>① Upload Your Long Video</h3>
+<div class="upload">
+<div style="font-size:38px">☁️</div>
+<h3>Select Your Video</h3>
+<p>Choose a video from your Android phone</p>
+<input type="file" id="videoFile" accept="video/*">
+</div>
+<video id="preview" controls style="display:none"></video>
+<p id="fileInfo"></p>
+</div>
+
+<div class="panel">
+<h3>② Choose Your Settings</h3>
+<label>Number of Shorts</label>
+<select id="clips">
+<option value="5">5 Shorts</option>
+<option value="10">10 Shorts</option>
+<option value="15">15 Shorts</option>
+<option value="20">20 Shorts</option>
+</select>
+
+<br><br>
+<label>Video Language</label>
+<select id="language">
+<option>Auto Detect</option>
+<option>Hindi</option>
+<option>English</option>
+<option>Punjabi</option>
+</select>
+
+<br><br>
+<label>Video Format</label>
+<select id="format">
+<option>9:16 - YouTube Shorts / Reels</option>
+<option>16:9 - Landscape</option>
+<option>1:1 - Square</option>
+</select>
+
+<button onclick="start()">✦ Generate AI Clips</button>
+<p id="status">Upload a video to get started.</p>
+</div>
+
+<div class="panel">
+<h3>③ Your AI Editing Features</h3>
+<p>✓ Smart Hook Detection</p>
+<p>✓ Best Moment Selection</p>
+<p>✓ Automatic Captions</p>
+<p>✓ Smart Face Tracking</p>
+<p>✓ Automatic Video Cropping</p>
+<p>✓ Multiple Short Clips</p>
+<p>✓ AI Titles and Hashtags</p>
+</div>
+</main>
+
+<footer>AI ClipMaster · Your Personal AI Video Studio</footer>
+
+<script>
+const fileInput=document.getElementById('videoFile');
+const preview=document.getElementById('preview');
+
+fileInput.addEventListener('change',function(){
+const file=this.files[0];
+if(!file)return;
+preview.src=URL.createObjectURL(file);
+preview.style.display='block';
+document.getElementById('fileInfo').textContent=
+'Selected: '+file.name+' | '+(file.size/1048576).toFixed(1)+' MB';
+document.getElementById('status').textContent='Video selected successfully.';
+});
+
+function start(){
+if(!fileInput.files.length){
+document.getElementById('status').textContent='Please upload a video first.';
+return;
+}
+document.getElementById('status').textContent=
+'Upload successful! AI processing engine will be connected in the next setup step.';
+}
+</script>
+</body>
+</html>
